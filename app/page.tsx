@@ -14,12 +14,12 @@ export default function Home() {
       <Hero />
       <Section />
       <WhyUs />
-      <Expertise />
-      <Video />
-      <Testimonial />
-      <Insights />
-      <Break />
-      <Newsletter />
+    <Expertise />
+    <Video />
+    <Testimonial />
+    <Insights />
+    <Break />
+    <Newsletter />
     </main>
   );
 }
