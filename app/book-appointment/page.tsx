@@ -46,6 +46,7 @@ export default function ContactUs() {
   const [emailDraftRequested, setEmailDraftRequested] = useState(false);
 
   const [selectedDate, setSelectedDate] = useState<Date | undefined>();
+  const [today, setToday] = useState<Date | undefined>();
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
   const [dateError, setDateError] = useState(false);
   const dateDialogRef = useRef<HTMLDialogElement>(null);
@@ -69,8 +70,12 @@ export default function ContactUs() {
       setEmailDraftRequested(false);
     };
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const openDatePicker = () => {
+    const currentDate = new Date();
+    currentDate.setHours(0, 0, 0, 0);
+    setToday(currentDate);
+    setIsDatePickerOpen(true);
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -228,7 +233,7 @@ export default function ContactUs() {
                   aria-haspopup="dialog"
                   aria-expanded={isDatePickerOpen}
                   aria-controls="booking-date-dialog"
-                  onClick={() => setIsDatePickerOpen(true)}
+                  onClick={openDatePicker}
                   aria-describedby={
                     dateError && !selectedDate
                       ? "booking-date-error"
@@ -306,7 +311,7 @@ export default function ContactUs() {
                       setDateError(false);
                       setIsDatePickerOpen(false);
                     }}
-                    disabled={{ before: today }}
+                    disabled={today ? { before: today } : undefined}
                     weekStartsOn={1}
                     showOutsideDays
                     className="relative p-4"
