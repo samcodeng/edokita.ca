@@ -16,9 +16,9 @@ const contactOptions = [
   },
   {
     label: "Email us",
-    value: "soteriahhc@gmail.com",
+    value: "contact@edokita.ca",
     detail: "Send us your questions",
-    href: "mailto:soteriahhc@gmail.com",
+    href: "mailto:contact@edokita.ca",
     icon: Mail,
   },
   {
@@ -78,7 +78,7 @@ export default function ContactUs() {
         "",
         form.message.trim(),
       ].join("\n");
-      window.location.href = `mailto:soteriahhc@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:contact@edokita.ca?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setEmailDraftRequested(true);
     }
   };
@@ -88,7 +88,9 @@ export default function ContactUs() {
       <div className="page-wrap">
         <div className="wrap">
           <div className="text">
-            <h5 className="circ circ2"><span></span> Let&apos;s work together</h5>
+            <h5 className="circ circ2">
+              <span></span> Let&apos;s work together
+            </h5>
             <h1 id="contact-title">Get in touch</h1>
           </div>
           <div className="inner"></div>

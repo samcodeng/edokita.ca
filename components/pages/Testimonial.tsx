@@ -10,17 +10,15 @@ import t2 from "@/public/images/t2.jpg";
 gsap.registerPlugin(useGSAP);
 const testimonials = [
   {
-    quote:
-      "The whole process felt simple. I knew what to expect, and I never felt rushed.",
-    name: "Sara Hujsen",
-    detail: "Lagos",
+    quote: "Add an approved testimonial quote here.",
+    name: "Sample testimonial 01",
+    detail: "Placeholder attribution",
     img: t1,
   },
   {
-    quote:
-      "Having someone explain my options in a way that made sense changed everything.",
-    name: "Mike Tecla",
-    detail: "EDokita community",
+    quote: "Add another approved testimonial quote here.",
+    name: "Sample testimonial 02",
+    detail: "Placeholder attribution",
     img: t2,
   },
   {
@@ -175,7 +173,7 @@ function Testimonial() {
                               {img ? (
                                 <Image
                                   src={img}
-                                  alt={`${name} portrait`}
+                                  alt={`${name} placeholder portrait`}
                                   sizes="44px"
                                   className="size-11 shrink-0 rounded-full object-cover"
                                 />

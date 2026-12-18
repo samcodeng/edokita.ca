@@ -112,7 +112,7 @@ export default function ContactUs() {
         "",
         form.message.trim(),
       ].join("\n");
-      window.location.href = `mailto:soteriahhc@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:contact@edokita.ca?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setEmailDraftRequested(true);
     }
   };
