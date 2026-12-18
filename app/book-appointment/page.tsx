@@ -302,46 +302,49 @@ export default function ContactUs() {
                       <X size={20} aria-hidden="true" />
                     </button>
                   </div>
-                  <DayPicker
-                    mode="single"
-                    selected={selectedDate}
-                    onSelect={(date) => {
-                      if (!date) return;
-                      setSelectedDate(date);
-                      setDateError(false);
-                      setIsDatePickerOpen(false);
-                    }}
-                    disabled={today ? { before: today } : undefined}
-                    weekStartsOn={1}
-                    showOutsideDays
-                    className="relative p-4"
-                    classNames={{
-                      months: "flex flex-col",
-                      month: "space-y-4",
-                      month_caption:
-                        "relative flex h-10 items-center justify-center",
-                      caption_label: "text-sm font-semibold text-[#1d3948]",
-                      nav: "absolute inset-x-2 top-1 flex items-center justify-between",
-                      button_previous:
-                        "inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#63727b] transition hover:bg-[#f1f7fa] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                      button_next:
-                        "inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#63727b] transition hover:bg-[#f1f7fa] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                      month_grid: "w-full border-collapse",
-                      weekdays: "flex",
-                      weekday:
-                        "flex-1 py-2 text-center text-xs font-medium text-[#71818a]",
-                      week: "mt-1 flex w-full",
-                      day: "relative flex h-11 flex-1 items-center justify-center p-0 text-center",
-                      day_button:
-                        "mx-auto inline-flex h-10 w-10 items-center justify-center rounded-full border-0 bg-transparent text-sm text-[#294453] transition hover:bg-[#f1f7fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                      selected:
-                        "[&>button]:bg-primary [&>button]:font-semibold [&>button]:text-white [&>button]:hover:bg-[#0276ae]",
-                      today: "[&>button]:font-bold [&>button]:text-primary",
-                      outside: "[&>button]:text-[#b5c1c7]",
-                      disabled:
-                        "[&>button]:cursor-not-allowed [&>button]:text-[#cbd4d9] [&>button]:hover:bg-transparent",
-                    }}
-                  />
+                  {today ? (
+                    <DayPicker
+                      mode="single"
+                      today={today}
+                      selected={selectedDate}
+                      onSelect={(date) => {
+                        if (!date) return;
+                        setSelectedDate(date);
+                        setDateError(false);
+                        setIsDatePickerOpen(false);
+                      }}
+                      disabled={{ before: today }}
+                      weekStartsOn={1}
+                      showOutsideDays
+                      className="relative p-4"
+                      classNames={{
+                        months: "flex flex-col",
+                        month: "space-y-4",
+                        month_caption:
+                          "relative flex h-10 items-center justify-center",
+                        caption_label: "text-sm font-semibold text-[#1d3948]",
+                        nav: "absolute inset-x-2 top-1 flex items-center justify-between",
+                        button_previous:
+                          "inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#63727b] transition hover:bg-[#f1f7fa] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                        button_next:
+                          "inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#63727b] transition hover:bg-[#f1f7fa] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                        month_grid: "w-full border-collapse",
+                        weekdays: "flex",
+                        weekday:
+                          "flex-1 py-2 text-center text-xs font-medium text-[#71818a]",
+                        week: "mt-1 flex w-full",
+                        day: "relative flex h-11 flex-1 items-center justify-center p-0 text-center",
+                        day_button:
+                          "mx-auto inline-flex h-10 w-10 items-center justify-center rounded-full border-0 bg-transparent text-sm text-[#294453] transition hover:bg-[#f1f7fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                        selected:
+                          "[&>button]:bg-primary [&>button]:font-semibold [&>button]:text-white [&>button]:hover:bg-[#0276ae]",
+                        today: "[&>button]:font-bold [&>button]:text-primary",
+                        outside: "[&>button]:text-[#b5c1c7]",
+                        disabled:
+                          "[&>button]:cursor-not-allowed [&>button]:text-[#cbd4d9] [&>button]:hover:bg-transparent",
+                      }}
+                    />
+                  ) : null}
                 </dialog>
               </div>
               <div>
