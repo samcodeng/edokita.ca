@@ -3,6 +3,7 @@ import { CalendarDays, Menu } from "lucide-react";
 import Image from "next/image";
 import Button from "../ui/Button";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 const navigation = [
   { label: "About Us", href: "#" },
@@ -13,6 +14,7 @@ const navigation = [
 ];
 
 function Header() {
+  const pathname = usePathname();
   const [active, setActive] = useState(false);
   const [toggle, settoggle] = useState(false);
   const [sticky, setSticky] = useState(false);
@@ -64,15 +66,24 @@ function Header() {
             />
           </Link>
           <div className={`ul-nav ul-nav1 ${active ? "show" : ""}`}>
-            {navigation.map(({ label, href }) => (
-              <a
-                href={href}
-                className="block rounded-full px-4 py-2.5 text-sm font-medium text-[#515b56] transition-colors hover:bg-white hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                key={label}
-              >
-                {label}
-              </a>
-            ))}
+            {navigation.map(({ label, href }) => {
+              const isActive = href !== "#" && pathname === href;
+
+              return (
+                <a
+                  href={href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`block rounded-full px-4 py-2.5 text-sm font-medium transition-colors hover:bg-white hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    isActive
+                      ? "bg-primary-foreground text-primary"
+                      : "text-[#515b56]"
+                  }`}
+                  key={label}
+                >
+                  {label}
+                </a>
+              );
+            })}
             <a href="/book-appointment">
               <Button label="Book Appointment" type="" />
             </a>

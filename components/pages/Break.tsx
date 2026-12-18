@@ -24,6 +24,7 @@ function Break() {
             </p>
           </div>
         </motion.div>
+        <h1 className="sh">eDokita</h1>
       </div>
     </MotionConfig>
   );

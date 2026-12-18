@@ -11,7 +11,7 @@ import { Send, CalendarDays, Clock3, X } from "lucide-react";
 import Input from "@/components/ui/Input";
 import { DayPicker } from "react-day-picker";
 import nurse from "@/public/images/edokita-nurse.png";
-import bg from "@/public/images/h-bg.jpg";
+import bg from "@/public/images/h-bg-1.jpg";
 import Image from "next/image";
 
 const appointmentInputClassName =

@@ -135,7 +135,7 @@ function Footer() {
                   <li key={label}>
                     <a
                       href={href}
-                      className="text-sm leading-6 text-[#343a40] transition-colors hover:text-[#168f78] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#168f78]"
+                      className="text-sm leading-6 text-[#343a40] transition-colors hover:text-primary active:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       {label}
                       {label === "Career" && (
@@ -158,7 +158,7 @@ function Footer() {
           <p>© 2026 EDokita. All rights reserved.</p>
           <a
             href="#hero"
-            className="w-fit transition-colors hover:text-[#168f78] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#168f78]"
+            className="w-fit transition-colors hover:text-primary active:text-primary focus-visible:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Back to top
           </a>

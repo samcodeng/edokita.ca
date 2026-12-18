@@ -25,12 +25,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${parkinsans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${parkinsans.variable} ${geistMono.variable} h-full scroll-smooth motion-reduce:scroll-auto antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <Header />
         {children}
-        <Newsletter />
         <Footer />
       </body>
     </html>

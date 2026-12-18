@@ -1,4 +1,5 @@
 body {
+  overflow-x: hidden;
   font-size: 14px;
 }
 .wrap {
@@ -212,7 +213,7 @@ body {
   overflow: hidden;
   position: relative;
   padding: 7px 20px;
-  padding-top: 80px;
+  padding-top: 100px;
 }
 .page-wrap .wrap {
   width: 100%;
@@ -297,4 +298,26 @@ body {
 }
 .circ3 span {
   border-color: #fff !important;
+}
+.sh {
+  font-size: 270px;
+  font-weight: 900;
+  position: absolute;
+  top: 0;
+  opacity: 0.04;
+}
+@media (max-width: 1058px) {
+.sh {
+  font-size: 200px;
+}
+}
+@media (max-width: 998px) {
+  .sh {
+  font-size: 150px;
+}
+}
+@media (max-width: 508px) {
+  .sh {
+  font-size: 100px;
+}
 }

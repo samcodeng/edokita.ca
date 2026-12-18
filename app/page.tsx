@@ -6,6 +6,7 @@ import Insights from "@/components/pages/Insights";
 import Break from "@/components/pages/Break";
 import WhyUs from "@/components/pages/WhyUs";
 import Testimonial from "@/components/pages/Testimonial";
+import Newsletter from "@/components/pages/Newsletter";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Testimonial />
       <Insights />
       <Break />
+      <Newsletter />
     </main>
   );
 }
